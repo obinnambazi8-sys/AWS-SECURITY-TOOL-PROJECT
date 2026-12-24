@@ -19,6 +19,7 @@ As I work towards becoming a Cloud Security Engineer, I wanted to gain hands-on 
 - **S3 Security Auditing:** Inspects S3 buckets and identifies those without all four Block Public Access settings enabled.
 - **IAM Access Key Auditing:** Reviews IAM users' access keys and flags keys that have never been used or have not been used within a configurable timeframe.
 - **Security Findings:** Collects and displays identified issues directly in the terminal.
+- * Security Group Auditing: Lists the security groups in the configured region. Flagging inbound rules open to 0.0.0.0/0
 
 ## Practical Testing
 
@@ -38,6 +39,7 @@ This demonstrated how Python and Boto3 can be used to automate AWS security chec
 - Cloud Security
 - Python Automation
 - Command-line Argument Parsing
+- Amazon EC2 Security Groups
 
 ## Project Goal
 
