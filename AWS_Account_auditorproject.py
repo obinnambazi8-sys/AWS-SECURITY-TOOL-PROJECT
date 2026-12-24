@@ -4,7 +4,7 @@ from datetime import datetime, timezone, timedelta
 
 def parse_args():
     p = argparse.ArgumentParser(description="Audit an AWS account for common risks.")
-    p.add_argument("--checks", nargs="+",default=["s3","iam"], help="Which checks to run (s3, iam)")
+    p.add_argument("--checks", nargs="+",default=["s3","iam"], help="Which checks to run (s3, iam,sg)")
     p.add_argument("--key-age-days", type=int, default=90, help="Flag IAM keys unused beyond this many days.")
     return p.parse_args()
 
@@ -33,6 +33,11 @@ def check_stale_keys(iam, max_age_days):
             if used is None or used < cutoff:
                 findings.append(f"IAM key {k_id} for '{uname}' is unused/stale")
     return findings
+def check_open_security_groups(ec2):
+    findings = []
+    for group in ec2.describe_security_groups()["SecurityGroups]:
+        print(group["GroupId"])
+    return findings
 
 def main():
     args = parse_args()
@@ -43,6 +48,9 @@ def main():
     if "iam" in args.checks:
         print("Checking IAM access keys....")
         all_findings += check_stale_keys(boto3.client("iam"), args.key_age_days)
+    if "sg" in args.checks:
+        print("Checking open security groups .....")
+        all_findings += check_open_security_groups(boto3.client("ec2"))
     if all_findings:
         print(f"{len(all_findings)} issue(s) found: ")
         for f in all_findings:
